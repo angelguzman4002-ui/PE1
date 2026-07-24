@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galería max steel</title>
+
+<style>
+
+body{
+    background:#222;
+    font-family:Arial;
+    color:white;
+    text-align:center;
+}
+
+.galeria{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.galeria img{
+    width:200px;
+    height:150px;
+    object-fit:cover;
+    cursor:pointer;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.galeria img:hover{
+    transform:scale(1.05);
+}
+
+
+#visor{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.9);
+    justify-content:center;
+    align-items:center;
+}
+
+#imagenGrande{
+    max-width:80%;
+    max-height:80%;
+}
+
+
+.anterior,
+.siguiente{
+    position:absolute;
+    top:50%;
+    font-size:50px;
+    color:white;
+    cursor:pointer;
+    user-select:none;
+    padding:20px;
+}
+
+.anterior{
+    left:20px;
+}
+
+.siguiente{
+    right:20px;
+}
+
+
+.cerrar{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:40px;
+    cursor:pointer;
+}
+
+let imagenes =  
+</style>
+
+</head>
+<body>
+
+<h1>Cancion en letra</h1>
+
+<p> 暗く狭いのが好きだった 深く被る風土の中
+kuraku semai no ga suki datta fukaku kaburu fuudo no naka
+
+無情な世界を恨んだ 目はどうしようもなく愛を捧げてた
+mujou na sekai wo uranda me wa dou shiyou mo naku ai wo ho shiteta
+
+
+雨に濡れるのが好きだった 曇った顔が似合うから
+ame ni nureru no ga suki datta kumotta kao ga niau kara
+
+嵐に怯えてる振りをして 空が割れるのを待っていたんだ
+arashi ni obieteru furi wo shite sora ga wareru no wo matteitan da
+
+
+鳴り響かせ光のファズで 雷鳴を轟かせたいんだ
+kakinarase hikari no fazu de raimei wo todorokasetain da
+
+打ち鳴らせ痛みの先へ どうしよう
+uchinarase itami no saki e dou shiyou!
+
+大暴走暴猛な鼓動を
+dai bousou doumou na kodou wo
+
+
+悲しい歌ほど好きだった 優しい気持ちになれるから
+kanashii uta hodo suki datta yasashii kimochi ni nareru kara
+
+明るい場所を求めていた だけど触れるのは怖かった
+akarui basho wo motometeita dakedo fureru no wa kowakatta
+
+
+深く潜るのが好きだった 海の底にも月があった
+fukaku moguru no ga suki datta umi no soko ni mo tsuki ga atta
+
+誰にも言わないはずだったが いびつな線が闇夜を走った
+dare ni mo iwanai hazu datta ga ibitsu na sen ga yamiyo wo hashitta
+
+
+鳴り響かせ交わるカルテット 革命を成し遂げてみたいな
+kakinarase majiwaru karutetto kakumei wo nashitogete mitai na
+
+打ち鳴らせ嘆きのフォルテ どうしよう
+uchinarase nageki no fuorute dou shiyou?
+
+超本邦狂暴な本性を
+chou honpou kyoubou na honshou wo
+
+
+私、うつむいてばかりだ
+watashi utsumuite bakari da
+
+それでいい 寝転ねのまま虎になりたいから
+sore de ii nekoze no mama tora ni naritai kara
+
+
+鳴り響かせ光のファズで 雷鳴を轟かせたいんだ
+kakinarase hikari no fazu de raimei wo todorokasetain da
+
+打ち鳴らせ痛みの先へ さあ行こう 大暴走暴猛な鼓動を
+uchinarase itami no saki e saa ikou dai bousou doumou na kodou wo
+
+衝動的感情吠えてみろ
+shoudou teki kanjou hoete miro!
+
+
+鳴り響かせ雷鳴を
+kakinarase raimei wo
+ </p>
+
+<div class="cancion">
+
+<img src="Bocchi Poster.jpg" onclick="abrir(0)">
+</div>
+
+<div id="visor">
+
+<span class="cerrar" onclick="cerrar()">&times;</span>
+
+<span class="anterior" onclick="cambiar(-1)">&#10094;</span>
+
+<img id="imagenGrande">
+
+<span class="siguiente" onclick="cambiar(1)">&#10095;</span>
+
+</div>
+
+<script>
+
+let imagenes=[
+"Bocchi Poster.jpg",
+];
+
+let actual=0;
+
+function abrir(i){
+actual=i;
+document.getElementById("visor").style.display="flex";
+document.getElementById("imagenGrande").src=imagenes[actual];
+}
+
+function cerrar(){
+document.getElementById("visor").style.display="none";
+}
+
+function cambiar(n){
+
+actual+=n;
+
+if(actual<0){
+actual=imagenes.length-1;
+}
+
+if(actual>=imagenes.length){
+actual=0;
+}
+
+document.getElementById("imagenGrande").src=imagenes[actual];
+
+}
+
+document.addEventListener("keydown",function(e){
+
+if(document.getElementById("visor").style.display=="flex"){
+
+if(e.key=="ArrowRight"){
+cambiar(1);
+}
+
+if(e.key=="ArrowLeft"){
+cambiar(-1);
+}
+
+if(e.key=="Escape"){
+cerrar();
+}
+
+}
+
+});
+
+</script>
+
+<p> Bocchis </p>
+
+<div class="galeria">
+
+<img src=descarga (22)".jpg" onclick="abrir(4)">
+
+</div>
+
+<div id="visor">
+
+<span class="cerrar" onclick="cerrar()">&times;</span>
+
+<span class="anterior" onclick="cambiar(-1)">&#10094;</span>
+
+<img id="imagenGrande">
+
+<span class="siguiente" onclick="cambiar(1)">&#10095;</span>
+
+</div>
+
+<script>
+
+let imagenes=[
+"descarga (22).jpg",
+];
+
+let actual=0;
+
+function abrir(i){
+actual=i;
+document.getElementById("visor").style.display="flex";
+document.getElementById("imagenGrande").src=imagenes[actual];
+}
+
+function cerrar(){
+document.getElementById("visor").style.display="none";
+}
+
+function cambiar(n){
+
+actual+=n;
+
+if(actual<0){
+actual=imagenes.length-1;
+}
+
+if(actual>=imagenes.length){
+actual=0;
+}
+
+document.getElementById("imagenGrande").src=imagenes[actual];
+
+}
+
+document.addEventListener("keydown",function(e){
+
+if(document.getElementById("visor").style.display=="flex"){
+
+if(e.key=="ArrowRight"){
+cambiar(1);
+}
+
+if(e.key=="ArrowLeft"){
+cambiar(-1);
+}
+
+if(e.key=="Escape"){
+cerrar();
+}
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

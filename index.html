@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+let imagenes=[
+"Bocchi Poster.jpg",
+];
+
+let actual=0;
+
+function abrir(i){
+actual=i;
+document.getElementById("visor").style.display="flex";
+document.getElementById("imagenGrande").src=imagenes[actual];
+}
+
+function cerrar(){
+document.getElementById("visor").style.display="none";
+}
+
+function cambiar(n){
+
+actual+=n;
+
+if(actual<0){
+actual=imagenes.length-1;
+}
+
+if(actual>=imagenes.length){
+actual=0;
+}
+
+document.getElementById("imagenGrande").src=imagenes[actual];
+
+}
+
+document.addEventListener("keydown",function(e){
+
+if(document.getElementById("visor").style.display=="flex"){
+
+if(e.key=="ArrowRight"){
+cambiar(1);
+}
+
+if(e.key=="ArrowLeft"){
+cambiar(-1);
+}
+
+if(e.key=="Escape"){
+cerrar();
+}
+
+}
+
+});
+
+</script>
+
+<p> Bocchis </p>
+
+<div class="galeria">
+
+<img src=descarga (22)".jpg" onclick="abrir(4)">
+
+</div>
+
+<div id="visor">
+
+<span class="cerrar" onclick="cerrar()">&times;</span>
+
+<span class="anterior" onclick="cambiar(-1)">&#10094;</span>
+
+<img id="imagenGrande">
+
+<span class="siguiente" onclick="cambiar(1)">&#10095;</span>
+
+</div>
+
+<script>
+
+</body>
+</html>
